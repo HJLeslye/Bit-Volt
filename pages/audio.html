@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio – Bit&Volt</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --azul-principal: #1f4e96; /* Azul similar al header de la imagen */
+            --azul-oscuro: #143b75;
+            --rosa-precio: #ff4d6d; /* Tono rosado/rojo del precio */
+            --borde-filtro: #000000;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #ffffff;
+            color: #333;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar-custom {
+            background-color: var(--azul-principal);
+            padding: 15px 0;
+            border-bottom: 3px solid #fff; /* Pequeño detalle visual */
+        }
+        
+        .navbar-brand img {
+            height: 40px; /* Ajusta según tu logo real */
+        }
+
+        .nav-icon-link {
+            color: white;
+            font-size: 1.5rem;
+            margin-left: 20px;
+            transition: color 0.3s;
+        }
+        
+        .nav-icon-link:hover {
+            color: #ddd;
+        }
+
+        /* --- FILTROS (SIDEBAR) --- */
+        .sidebar-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .filter-section-label {
+            font-weight: 600;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* Estilo de "Píldora" para los filtros (Bordes redondeados) */
+        .filter-box {
+            border: 2px solid var(--borde-filtro);
+            border-radius: 50px; /* Borde muy redondeado */
+            padding: 8px 15px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            transition: all 0.2s;
+            cursor: pointer;
+            background: #fff;
+        }
+
+        .filter-box:hover {
+            border-color: var(--azul-principal);
+            background-color: #f8f9fa;
+        }
+
+        .form-check-input {
+            margin-right: 10px;
+            border-color: var(--azul-principal);
+            width: 1.2em;
+            height: 1.2em;
+        }
+        
+        .form-check-input:checked {
+            background-color: var(--azul-principal);
+            border-color: var(--azul-principal);
+        }
+
+        /* Slider de Rango (Estilo simple para simular la barra azul) */
+        input[type=range] {
+            width: 100%;
+            accent-color: var(--azul-principal);
+        }
+
+        /* --- GRID DE PRODUCTOS --- */
+        .product-card {
+            border: none;
+            text-align: left; /* Alineación izquierda según imagen */
+            margin-bottom: 30px;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-img-wrapper {
+            background-color: #111; /* Fondo oscuro para resaltar producto como en la imagen */
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 250px; /* Altura fija para uniformidad */
+        }
+
+        .card-img-wrapper img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 10px 10px rgba(0,0,0,0.5));
+        }
+
+        .product-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            line-height: 1.3;
+        }
+
+        .product-price {
+            color: var(--rosa-precio);
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        /* --- FOOTER --- */
+        .footer-custom {
+            background-color: var(--azul-principal);
+            color: white;
+            padding: 40px 0 20px 0;
+            margin-top: 50px;
+        }
+
+        .footer-logo {
+            max-width: 180px;
+            margin-bottom: 15px;
+        }
+
+        .footer-col-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-info div {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .social-icons i {
+            font-size: 1.5rem;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.3);
+            margin-top: 30px;
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand text-white fw-bold" href="index.html">
+                <h2 style="font-family: sans-serif; letter-spacing: -1px; margin:0;">BIT<span style="color:#fff;">⚡</span>VOLT</h2> 
+            </a>
+
+            <div class="d-flex ms-auto align-items-center">
+                <a href="#" class="nav-icon-link"><i class="bi bi-search"></i></a>
+                <a href="#" class="nav-icon-link"><i class="bi bi-person-circle"></i></a>
+                <a href="#" class="nav-icon-link"><i class="bi bi-cart"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="row">
+
+            <div class="col-12 col-lg-3">
+                <h3 class="sidebar-title">Filtros</h3>
+                
+                <label class="filter-section-label">Rango de precios</label>
+                <div class="mb-2 text-center fw-bold" style="font-size: 0.9rem;">
+                    $<span id="priceValMin">8,200</span> - $<span id="priceValMax">14,200</span>
+                </div>
+                <input type="range" class="form-range mb-2" min="1000" max="20000" step="100" id="rangeMin" oninput="filterProducts()">
+                
+                <label class="filter-section-label">Categoría</label>
+                
+                <label class="filter-box">
+                    <input class="form-check-input" type="radio" name="category" value="all" checked onchange="filterProducts()">
+                    Todo Audio
+                </label>
+                <label class="filter-box">
+                    <input class="form-check-input" type="radio" name="category" value="Audífonos" onchange="filterProducts()">
+                    Audífonos
+                </label>
+                <label class="filter-box">
+                    <input class="form-check-input" type="radio" name="category" value="Bocinas" onchange="filterProducts()">
+                    Bocinas
+                </label>
+                <label class="filter-box">
+                    <input class="form-check-input" type="radio" name="category" value="Cables" onchange="filterProducts()">
+                    Cables
+                </label>
+                <label class="filter-box">
+                    <input class="form-check-input" type="radio" name="category" value="Adaptadores" onchange="filterProducts()">
+                    Adaptadores
+                </label>
+
+                <label class="filter-section-label">Marca</label>
+                
+                <label class="filter-box">
+                    <input class="form-check-input brand-check" type="checkbox" value="Soundwave" onchange="filterProducts()">
+                    Soundwave
+                </label>
+                <label class="filter-box">
+                    <input class="form-check-input brand-check" type="checkbox" value="Echo" onchange="filterProducts()">
+                    Echo
+                </label>
+                <label class="filter-box">
+                    <input class="form-check-input brand-check" type="checkbox" value="Samsung" onchange="filterProducts()">
+                    Samsung
+                </label>
+                <label class="filter-box">
+                    <input class="form-check-input brand-check" type="checkbox" value="AudioPro" onchange="filterProducts()">
+                    AudioPro
+                </label>
+                 <label class="filter-box">
+                    <input class="form-check-input brand-check" type="checkbox" value="ChargeMaster" onchange="filterProducts()">
+                    ChargeMaster
+                </label>
+
+            </div>
+
+            <div class="col-12 col-lg-9">
+                <div class="row" id="productGrid">
+                    </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="footer-custom">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-5 mb-4">
+                    <h2 class="fw-bold fst-italic">BIT<i class="bi bi-lightning-fill"></i>VOLT</h2>
+                    <h5 class="fw-bold mt-3">¿Qué es BitVolt?</h5>
+                    <p class="small text-white-50">
+                        Somos una empresa dedicada a la venta de productos tecnológicos e innovadores.
+                    </p>
+                </div>
+
+                <div class="col-md-3 mb-4 footer-links">
+                    <h5 class="footer-col-title">Ayuda</h5>
+                    <a href="#">Atención al cliente</a>
+                    <a href="#">Preguntas frecuentes</a>
+                    <a href="#">Contáctanos</a>
+                </div>
+
+                <div class="col-md-4 mb-4 contact-info">
+                    <h5 class="footer-col-title">Contacto</h5>
+                    <div>
+                        <i class="bi bi-envelope"></i> <span>contacto@bitvolt.es</span>
+                    </div>
+                    <div>
+                        <i class="bi bi-telephone"></i> <span>xxx-xxxx-xxxx</span>
+                    </div>
+                    
+                    <div class="social-icons mt-3">
+                        <i class="bi bi-facebook"></i>
+                        <i class="bi bi-github"></i>
+                        <i class="bi bi-instagram"></i>
+                        <i class="bi bi-twitter-x"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2025 BitVolt. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        /* DATOS DE PRODUCTOS (Basados en tu imagen) */
+        const allProducts = [
+            { 
+                id: 1, 
+                name: "Soundwave over-ear", 
+                category: "Audífonos", 
+                brand: "Soundwave", 
+                price: 99.99, 
+                img: "https://via.placeholder.com/300x300/222/fff?text=Headphones" 
+            },
+            { 
+                id: 2, 
+                name: "Powerup basic earphones", 
+                category: "Audífonos", 
+                brand: "AudioPro", 
+                price: 42.99, 
+                img: "https://via.placeholder.com/300x300/222/fff?text=Earphones" 
+            },
+            { 
+                id: 3, 
+                name: "Samsung A32 Earbuds", 
+                category: "Audífonos", 
+                brand: "Samsung", 
+                price: 122.99, 
+                img: "https://via.placeholder.com/300x300/222/fff?text=Buds" 
+            },
+            { 
+                id: 4, 
+                name: "Soundwave over-ear V2", 
+                category: "Audífonos", 
+                brand: "Soundwave", 
+                price: 99.99, 
+                img: "https://via.placeholder.com/300x300/222/fff?text=Headphones+V2" 
+            },
+            { 
+                id: 5, 
+                name: "Powerup basic V2", 
+                category: "Audífonos", 
+                brand: "AudioPro", 
+                price: 42.99, 
+                img: "https://via.placeholder.com/300x300/222/fff?text=Earphones+V2" 
+            },
+            { 
+                id: 6, 
+                name: "Samsung A32 Buds Pro", 
+                category: "Audífonos", 
+                brand: "Samsung", 
+                price: 122.99, 
+                img: "https://via.placeholder.com/300x300/222/fff?text=Buds+Pro" 
+            },
+             { 
+                id: 7, 
+                name: "Echo Speaker", 
+                category: "Bocinas", 
+                brand: "Echo", 
+                price: 79.99, 
+                img: "https://via.placeholder.com/300x300/222/fff?text=Speaker" 
+            },
+            { 
+                id: 8, 
+                name: "Cargador Rápido", 
+                category: "Cargadores", 
+                brand: "ChargeMaster", 
+                price: 25.00, 
+                img: "https://via.placeholder.com/300x300/222/fff?text=Charger" 
+            }
+        ];
+
+        /* FUNCIÓN PRINCIPAL DE FILTRADO Y RENDERIZADO */
+        function filterProducts() {
+            const grid = document.getElementById("productGrid");
+            grid.innerHTML = "";
+
+            // 1. Obtener valores de los filtros
+            const categoryEl = document.querySelector('input[name="category"]:checked');
+            const categoryVal = categoryEl ? categoryEl.value : "all";
+
+            const brandChecks = document.querySelectorAll('.brand-check:checked');
+            const selectedBrands = Array.from(brandChecks).map(cb => cb.value);
+
+            // Nota: El slider es solo visual en este ejemplo simple, 
+            // pero aquí podrías leer rangeMin.value para filtrar por precio real.
+            
+            // 2. Filtrar el array
+            const filtered = allProducts.filter(p => {
+                // Filtro Categoría
+                if(categoryVal !== "all" && p.category !== categoryVal) return false;
+                
+                // Filtro Marca (si hay alguna seleccionada)
+                if(selectedBrands.length > 0 && !selectedBrands.includes(p.brand)) return false;
+
+                return true;
+            });
+
+            // 3. Generar HTML
+            filtered.forEach(p => {
+                const html = `
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="product-card">
+                            <div class="card-img-wrapper">
+                                <img src="${p.img}" alt="${p.name}">
+                            </div>
+                            <h5 class="product-title">${p.name}</h5>
+                            <span class="product-price">$${p.price}</span>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += html;
+            });
+        }
+
+        // Ejecutar al cargar la página
+        document.addEventListener("DOMContentLoaded", () => {
+            filterProducts();
+        });
+
+    </script>
+</body>
+</html>

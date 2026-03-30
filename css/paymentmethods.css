@@ -1,0 +1,76 @@
+        body {
+            background-color: #fff;
+        }
+
+        /* --- ESTILOS TARJETA DE PAGO --- */
+        .payment-card {
+            border: 1px solid #6c757d;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            background-color: #fff;
+            position: relative;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .payment-card:hover {
+            border-color: #0b1120;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Icono de la tarjeta (Visual) */
+        .card-icon {
+            font-size: 2.5rem;
+            margin-right: 20px;
+            color: #0b1120;
+        }
+
+        .card-info h5 {
+            margin: 0;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .card-info p {
+            margin: 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Botones de acción (Borrar) */
+        .btn-delete {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            border: none;
+            background: none;
+            color: #dc3545;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: transform 0.2s;
+        }
+
+        .btn-delete:hover {
+            transform: scale(1.1);
+        }
+
+        /* Botón Agregar Grande */
+        .btn-add-payment {
+            background-color: #1a3b8c;
+            color: white;
+            border-radius: 50px;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border: none;
+            width: 100%;
+            max-width: 400px;
+            display: block;
+            margin: 30px auto;
+        }
+
+        .btn-add-payment:hover {
+            background-color: #0b1120;
+            color: white;
+        }

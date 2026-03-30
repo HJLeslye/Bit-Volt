@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos - Bit&Volt</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/index.css">
+    <link rel="icon" type="logo" href="/images/Logo/Tab.png" />
+
+    <style>
+        body { background-color: #fff; }
+
+        /* Sidebar de Filtros */
+        .sidebar-title { font-weight: 700; font-size: 1.2rem; margin-bottom: 15px; }
+        .filter-section-label { font-weight: 600; margin-top: 20px; margin-bottom: 10px; display: block; }
+        
+        .filter-box {
+            border: 1px solid #ddd;
+            border-radius: 50px;
+            padding: 8px 15px;
+            margin-bottom: 8px;
+            display: flex; align-items: center;
+            cursor: pointer; background: #fff;
+            transition: all 0.2s;
+        }
+        .filter-box:hover, .filter-box.active {
+            border-color: #0b1120;
+            background-color: #e9ecef;
+        }
+        .form-check-input { margin-right: 10px; cursor: pointer; }
+
+        /* Grid de Productos */
+        .product-card {
+            background: #fff;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 30px;
+            border: 1px solid #eee;
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+            display: flex; flex-direction: column;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            border-color: #0b1120;
+        }
+
+        .card-img-wrapper {
+            height: 200px;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 15px;
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .card-img-wrapper img {
+            max-height: 100%; max-width: 100%;
+            object-fit: contain;
+            transition: transform 0.3s;
+        }
+        .product-card:hover img { transform: scale(1.05); }
+
+        .product-category { font-size: 0.8rem; text-transform: uppercase; color: #888; font-weight: 700; letter-spacing: 1px; }
+        .product-title { font-weight: 700; font-size: 1.1rem; margin-bottom: 5px; color: #000; text-decoration: none; }
+        .product-price { color: #1a3b8c; font-weight: 700; font-size: 1.2rem; margin-top: auto; }
+    </style>
+</head>
+
+<body>
+
+    <div id="navbar-container"></div>
+
+    <div class="container mt-5 min-vh-100">
+        <div class="row">
+
+            <div class="col-12 col-lg-3 mb-4">
+                <h3 class="sidebar-title">Filtros</h3>
+                
+                <label class="filter-section-label">Categoría</label>
+                
+                <label class="filter-box">
+                    <input class="form-check-input" type="radio" name="category" value="all" checked onchange="filterProducts()">
+                    Todos
+                </label>
+                <label class="filter-box">
+                    <input class="form-check-input" type="radio" name="category" value="Audio" onchange="filterProducts()">
+                    Audio
+                </label>
+                <label class="filter-box">
+                    <input class="form-check-input" type="radio" name="category" value="Laptops" onchange="filterProducts()">
+                    Computación
+                </label>
+                <label class="filter-box">
+                    <input class="form-check-input" type="radio" name="category" value="Celulares" onchange="filterProducts()">
+                    Celulares
+                </label>
+                <label class="filter-box">
+                    <input class="form-check-input" type="radio" name="category" value="Energía" onchange="filterProducts()">
+                    Powerbanks
+                </label>
+                <label class="filter-box">
+                    <input class="form-check-input" type="radio" name="category" value="Fotografía" onchange="filterProducts()">
+                    Fotografía
+                </label>
+
+                <label class="filter-section-label mt-4">Precio Máximo</label>
+                <input type="range" class="form-range" min="0" max="2000" step="50" id="priceRange" value="2000" oninput="updatePriceLabel(); filterProducts()">
+                <div class="text-end fw-bold small" id="priceLabel">$2,000.00</div>
+
+            </div>
+
+            <div class="col-12 col-lg-9">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="fw-bold" id="categoryTitle">Todos los productos</h4>
+                    <small class="text-muted"><span id="productCount">0</span> resultados</small>
+                </div>
+                
+                <div class="row" id="productGrid">
+                    </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="footer-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/main.js"></script>
+
+    <script>
+        // --- BASE DE DATOS DE PRODUCTOS ---
+        // Asegúrate de que los IDs coincidan con los de product-details.html si quieres que abran
+        const allProducts = [
+            // AUDIO
+            { id: "soundwave-v1", name: "Soundwave Over-Ear", category: "Audio", price: 99.99, img: "/images/Audio/audifonos gamer/audifonos de diadema gaming.png" },
+            { id: "smart-speaker", name: "Smart Speaker", category: "Audio", price: 60.00, img: "/images/Audio/altavoz inteligente con pantalla.png" },
+            { id: "echo-speaker", name: "Echo Portable", category: "Audio", price: 79.99, img: "/images/Audio/altavoz portatil bluetooth.png" },
+            
+            // COMPUTACIÓN (Laptops)
+            { id: "laptop-pro", name: "Laptop High Performance", category: "Laptops", price: 1200.00, img: "/images/laptops/laptop de alta potencia.png" },
+            { id: "teclado-mech", name: "Teclado Mecánico", category: "Laptops", price: 85.00, img: "/images/laptops/teclado mecanico moondrop.png" },
+            { id: "mouse-ergo", name: "Mouse Vertical", category: "Laptops", price: 35.00, img: "/images/laptops/mouse vertical ergonomico.png" },
+
+            // CELULARES
+            { id: "smartphone-x5", name: "Smartphone X5", category: "Celulares", price: 350.00, img: "/images/celulares/smartphone de gama media.png" },
+            { id: "pixel-10", name: "Pixel 10 Pro", category: "Celulares", price: 899.00, img: "/images/celulares/pixel 10 pro.png" },
+            { id: "smartwatch-fit", name: "Fitness Smartwatch", category: "Celulares", price: 120.00, img: "/images/celulares/smartwhatch fitness.png" },
+
+            // ENERGÍA (Powerbank)
+            { id: "powerbank-ultra", name: "Powerbank Ultra", category: "Energía", price: 45.00, img: "/images/Powerbank/powerbank.png" },
+            { id: "cargador-gan", name: "Cargador Rápido", category: "Energía", price: 25.00, img: "/images/Powerbank/cargador rapido usb-c.png" },
+
+            // FOTOGRAFÍA
+            { id: "camara-4k", name: "Cámara Mirrorless 4K", category: "Fotografía", price: 950.00, img: "/images/fotografia/camara sin espejo mirror less.png" },
+            { id: "action-cam", name: "Action Camera", category: "Fotografía", price: 120.00, img: "/images/fotografia/camara.png" }
+        ];
+
+        document.addEventListener("DOMContentLoaded", () => {
+            // 1. Leer parámetro de la URL (ej: ?cat=Audio)
+            const params = new URLSearchParams(window.location.search);
+            const catParam = params.get("cat");
+
+            // 2. Si hay categoría en la URL, seleccionar el radio button correspondiente
+            if (catParam) {
+                // Buscamos el radio button con ese valor
+                const radio = document.querySelector(`input[name="category"][value="${catParam}"]`);
+                if (radio) {
+                    radio.checked = true;
+                }
+            }
+
+            // 3. Ejecutar filtro inicial
+            filterProducts();
+        });
+
+        function updatePriceLabel() {
+            const val = document.getElementById("priceRange").value;
+            document.getElementById("priceLabel").innerText = "$" + parseInt(val).toLocaleString() + ".00";
+        }
+
+        function filterProducts() {
+            const grid = document.getElementById("productGrid");
+            grid.innerHTML = "";
+
+            // Obtener valores de filtros
+            const categoryEl = document.querySelector('input[name="category"]:checked');
+            const categoryVal = categoryEl ? categoryEl.value : "all";
+            const maxPrice = parseInt(document.getElementById("priceRange").value);
+
+            // Título dinámico
+            document.getElementById("categoryTitle").textContent = categoryVal === "all" ? "Todos los productos" : categoryVal;
+
+            // Filtrar array
+            const filtered = allProducts.filter(p => {
+                // Filtro Categoría
+                if(categoryVal !== "all" && p.category !== categoryVal) return false;
+                // Filtro Precio
+                if(p.price > maxPrice) return false;
+                return true;
+            });
+
+            // Actualizar contador
+            document.getElementById("productCount").textContent = filtered.length;
+
+            // Generar HTML
+            if (filtered.length > 0) {
+                filtered.forEach(p => {
+                    const html = `
+                        <div class="col-12 col-md-6 col-lg-4 animate-fade-in">
+                            <a href="/pages/product-details.html?id=${p.id}" class="text-decoration-none">
+                                <div class="product-card">
+                                    <div class="card-img-wrapper">
+                                        <img src="${p.img}" alt="${p.name}" onerror="this.src='/images/Logo/Logo.png'">
+                                    </div>
+                                    <div class="product-category">${p.category}</div>
+                                    <h5 class="product-title">${p.name}</h5>
+                                    <span class="product-price">$${p.price.toFixed(2)}</span>
+                                </div>
+                            </a>
+                        </div>
+                    `;
+                    grid.innerHTML += html;
+                });
+            } else {
+                grid.innerHTML = `
+                    <div class="col-12 text-center py-5">
+                        <i class="bi bi-emoji-frown fs-1 text-muted"></i>
+                        <p class="mt-3 text-muted">No se encontraron productos con estos filtros.</p>
+                    </div>
+                `;
+            }
+        }
+    </script>
+
+</body>
+</html>

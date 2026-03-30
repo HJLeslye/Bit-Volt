@@ -1,0 +1,36 @@
+.service-card {
+  transition: all 0.3s ease;
+  border: 1px solid #e0e0e0;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  border-color: #214390;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+}
+
+.service-icon {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: #f8f9fa;
+}
+
+.btn-rosa {
+  background-color: #d83b65;
+  color: white;
+  transition: background-color 0.3s ease;
+}
+
+.btn-rosa:hover {
+  background-color: #d83b65;
+  color: white;
+}
+
+.bg-blue {
+  background-color: #214390 !important;
+}
+

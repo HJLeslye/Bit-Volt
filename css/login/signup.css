@@ -1,0 +1,59 @@
+/* NAVBAR COLOR */
+.navbar {
+  background-color: #214390 !important;
+}
+
+.navbar .navbar-toggler-icon {
+  filter: brightness(0) invert(1);
+}
+.navbar .btn-primary {
+  background-color: #214390 !important;
+  border-color: #214390 !important;
+  color: #fff !important;
+}
+.navbar .text-primary {
+  color: #214390 !important;
+}
+
+/* ICONOS DEL FORMULARIO */
+.icon-left {
+  color: #214390;
+}
+
+/* BOTÓN PRINCIPAL */
+.btn-primary {
+  background-color: #214390 !important;
+  border-color: #214390 !important;
+}
+
+/* CENTRAR MENÚ EN MÓVIL */
+@media (max-width: 991px) {
+  #navbarLogin {
+    text-align: center !important;
+  }
+
+  #navbarLogin .nav-item {
+    margin: 8px 0;
+  }
+}
+
+/* Estilos de la tarjeta de Login */
+.login-card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden; /* Recorta la imagen en las esquinas */
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2); /* Sombra elegante */
+  width: 100%;
+  max-width: 900px; /* Ancho máximo en PC */
+}
+
+/* En móviles, damos un poco de margen a los lados */
+.login-container {
+  padding: 20px;
+}
+
+/* Ajustes base para que el navbar no tape nada */
+body {
+  padding-top: 100px; /* Espacio para el navbar fijo */
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}

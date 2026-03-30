@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Carrito - Bit&Volt</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="/css/index.css">
+    <link rel="icon" type="logo" href="/images/Logo/Tab.png" />
+
+    <style>
+        body { background-color: #f8f9fa;}
+
+        /* Tarjeta de Producto en Carrito */
+        .cart-item {
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid #eee;
+            transition: all 0.3s;
+            position: relative;
+        }
+        .cart-item:hover { box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+
+        .cart-img {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+            border-radius: 10px;
+            padding: 5px;
+            background-color: #fff;
+            border: 1px solid #f0f0f0;
+        }
+
+        /* Controles de Cantidad */
+        .qty-control {
+            display: flex;
+            align-items: center;
+            border: 1px solid #dee2e6;
+            border-radius: 50px;
+            overflow: hidden;
+            width: fit-content;
+        }
+        .qty-btn {
+            background: #fff;
+            border: none;
+            padding: 5px 12px;
+            font-weight: bold;
+            color: #0b1120;
+            transition: background 0.2s;
+        }
+        .qty-btn:hover { background: #e9ecef; }
+        .qty-val {
+            padding: 0 10px;
+            font-weight: 600;
+            min-width: 30px;
+            text-align: center;
+            border-left: 1px solid #eee;
+            border-right: 1px solid #eee;
+        }
+
+        /* Resumen de Compra (Sticky) */
+        .summary-card {
+            background-color: #fff;
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid #eee;
+            position: sticky;
+            top: 100px; /* Se queda fijo al bajar */
+        }
+
+        .btn-checkout {
+            background-color: #0b1120;
+            color: white;
+            width: 100%;
+            padding: 15px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: none;
+            transition: background 0.3s;
+        }
+        .btn-checkout:hover { background-color: #1a3b8c; color: white; }
+        .btn-checkout:disabled { background-color: #ccc; cursor: not-allowed; }
+
+        .btn-delete {
+            color: #dc3545;
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            transition: transform 0.2s;
+        }
+        .btn-delete:hover { transform: scale(1.1); }
+    </style>
+</head>
+
+<body>
+
+    <div id="navbar-container"></div>
+
+    <div class="container py-5 min-vh-100">
+        
+        <div class="d-flex align-items-center mb-4">
+            <a href="/index.html" class="text-dark me-3 fs-4"><i class="bi bi-arrow-left"></i></a>
+            <h2 class="fw-bold mb-0 display-6">Mi Carrito</h2>
+            <span class="badge bg-light text-dark ms-3 border rounded-pill" id="cartCountBadge">0 items</span>
+        </div>
+
+        <div class="row">
+            
+            <div class="col-lg-8" id="cartContainer">
+                </div>
+
+            <div class="col-lg-4">
+                <div class="summary-card shadow-sm">
+                    <h4 class="fw-bold mb-4">Resumen del pedido</h4>
+                    
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Subtotal</span>
+                        <span class="fw-bold" id="subtotalPrice">$0.00</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Envío</span>
+                        <span class="text-success fw-bold">Gratis</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-4">
+                        <span class="text-muted">Impuestos estimados (16%)</span>
+                        <span class="fw-bold" id="taxPrice">$0.00</span>
+                    </div>
+                    
+                    <hr class="my-4">
+                    
+                    <div class="d-flex justify-content-between mb-4 align-items-center">
+                        <span class="fs-5 fw-bold">Total</span>
+                        <span class="fs-3 fw-bold text-primary" id="totalPrice">$0.00</span>
+                    </div>
+
+                    <button class="btn btn-checkout shadow" onclick="procederPago()">
+                        Proceder al Pago <i class="bi bi-credit-card ms-2"></i>
+                    </button>
+                    
+                    <div class="mt-4 text-center d-flex justify-content-center gap-3 text-muted fs-4">
+                        <i class="bi bi-shield-check" title="Pago Seguro"></i>
+                        <i class="bi bi-credit-card-2-front" title="Tarjetas"></i>
+                        <i class="bi bi-paypal" title="PayPal"></i>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <template id="emptyCartTemplate">
+        <div class="text-center py-5 bg-white rounded-4 border shadow-sm">
+            <div class="mb-3">
+                <i class="bi bi-cart3 text-muted" style="font-size: 5rem;"></i>
+            </div>
+            <h3 class="fw-bold">Tu carrito está vacío</h3>
+            <p class="text-muted mb-4">¡Parece que aún no has agregado productos!</p>
+            <a href="/index.html" class="btn btn-primary rounded-pill px-5 py-2 fw-bold">Ir a comprar</a>
+        </div>
+    </template>
+
+    <div id="footer-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/main.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            renderCarrito();
+        });
+
+        function renderCarrito() {
+            const cartContainer = document.getElementById("cartContainer");
+            const carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+            // Actualizar badge superior
+            const totalItems = carrito.reduce((acc, item) => acc + item.qty, 0);
+            document.getElementById("cartCountBadge").textContent = `${totalItems} items`;
+
+            // SI ESTÁ VACÍO
+            if (carrito.length === 0) {
+                const template = document.getElementById("emptyCartTemplate").content;
+                cartContainer.innerHTML = "";
+                cartContainer.appendChild(template.cloneNode(true));
+                
+                // Deshabilitar botón de pago y poner ceros
+                document.querySelector(".btn-checkout").disabled = true;
+                actualizarResumen(0);
+                return;
+            }
+
+            // SI HAY PRODUCTOS
+            cartContainer.innerHTML = "";
+            let subtotal = 0;
+
+            carrito.forEach((item, index) => {
+                const totalItem = item.price * item.qty;
+                subtotal += totalItem;
+
+                const card = document.createElement("div");
+                card.className = "cart-item d-flex align-items-center gap-3 animate-fade-in";
+                
+                // El link lleva de vuelta al detalle del producto
+                card.innerHTML = `
+                    <a href="/pages/product-details.html?id=${item.id}">
+                        <img src="${item.img}" class="cart-img" alt="${item.name}" onerror="this.src='/images/Logo/Logo.png'">
+                    </a>
+                    
+                    <div class="flex-grow-1">
+                        <div class="d-flex justify-content-between align-items-start mb-1">
+                            <div>
+                                <h5 class="fw-bold mb-0 text-truncate" style="max-width: 250px;">
+                                    <a href="/pages/product-details.html?id=${item.id}" class="text-dark text-decoration-none">${item.name}</a>
+                                </h5>
+                                <small class="text-muted">Precio unitario: $${item.price.toFixed(2)}</small>
+                            </div>
+                            <button class="btn-delete" onclick="eliminarItem(${index})" title="Eliminar producto">
+                                <i class="bi bi-trash3"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between align-items-end mt-3">
+                            <div class="qty-control">
+                                <button class="qty-btn" onclick="cambiarCantidad(${index}, -1)">-</button>
+                                <div class="qty-val">${item.qty}</div>
+                                <button class="qty-btn" onclick="cambiarCantidad(${index}, 1)">+</button>
+                            </div>
+                            
+                            <span class="fs-5 fw-bold text-primary">$${totalItem.toFixed(2)}</span>
+                        </div>
+                    </div>
+                `;
+                cartContainer.appendChild(card);
+            });
+
+            // Habilitar botón y actualizar números
+            document.querySelector(".btn-checkout").disabled = false;
+            actualizarResumen(subtotal);
+        }
+
+        function actualizarResumen(subtotal) {
+            const tax = subtotal * 0.16; // 16% IVA
+            const total = subtotal + tax;
+
+            document.getElementById("subtotalPrice").textContent = "$" + subtotal.toLocaleString('es-MX', {minimumFractionDigits: 2});
+            document.getElementById("taxPrice").textContent = "$" + tax.toLocaleString('es-MX', {minimumFractionDigits: 2});
+            document.getElementById("totalPrice").textContent = "$" + total.toLocaleString('es-MX', {minimumFractionDigits: 2});
+            
+            // Actualizar badge del navbar principal (si existe la función)
+            if (typeof actualizarContadorCarritoGlobal === 'function') {
+                actualizarContadorCarritoGlobal();
+            }
+        }
+
+        function cambiarCantidad(index, amount) {
+            let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+            
+            // Modificar cantidad
+            carrito[index].qty += amount;
+
+            // Si baja de 1, confirmamos borrado
+            if (carrito[index].qty < 1) {
+                if(confirm("¿Deseas eliminar este producto del carrito?")) {
+                    carrito.splice(index, 1);
+                } else {
+                    carrito[index].qty = 1; // Si cancela, lo dejamos en 1
+                }
+            }
+
+            localStorage.setItem("carrito", JSON.stringify(carrito));
+            renderCarrito(); // Redibujar
+        }
+
+        function eliminarItem(index) {
+            if(confirm("¿Seguro que quieres eliminar este producto?")) {
+                let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+                carrito.splice(index, 1);
+                localStorage.setItem("carrito", JSON.stringify(carrito));
+                renderCarrito();
+            }
+        }
+
+function procederPago() {
+    const sesion = JSON.parse(localStorage.getItem("sesionActiva"));
+    
+    if (!sesion) {
+        alert("Por favor inicia sesión para completar tu compra.");
+        window.location.href = "/pages/login.html";
+        return;
+    }
+    
+    // Redirigir a la nueva página de Checkout
+    window.location.href = "/pages/checkout.html";
+}
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+/* Hero Section usando tu azul */
+.page-hero {
+  background-color: var(--azul);
+  color: var(--blanco);
+  padding: 80px 0;
+  text-align: center;
+}
+
+/* Tarjetas de Información (Misión/Visión) */
+.info-card {
+  background: var(--blanco);
+  border-radius: 12px;
+  padding: 30px;
+  height: 100%;
+  border: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.info-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.info-icon {
+  font-size: 3rem;
+  color: var(--rosa);
+  /* Usando tu variable rosa */
+  margin-bottom: 20px;
+}
+
+/* Imágenes del equipo */
+.team-img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 5px solid var(--azul-claro);
+  /* Usando tu azul claro */
+  margin-bottom: 15px;
+}
+
+/* Estilo base de la imagen del equipo */
+.team-img {
+    width: 150px;           /* Tamaño fijo para consistencia */
+    height: 150px;          
+    object-fit: cover;      /* Asegura que la imagen no se deforme */
+    border-radius: 50%;     /* Las hace circulares (opcional, pero se ve moderno) */
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Transición suave con rebote */
+}
+
+/* Animación al pasar el mouse (Hover) */
+.team-img:hover {
+    transform: scale(1.15) translateY(-5px); /* Aumenta tamaño un 15% y sube 5px */
+    box-shadow: 0 10px 20px rgba(13, 110, 253, 0.2); /* Sombra suave azulada */
+    cursor: pointer;        /* Cambia el cursor para indicar interacción */
+    filter: brightness(1.1); /* Aumenta ligeramente el brillo */
+}

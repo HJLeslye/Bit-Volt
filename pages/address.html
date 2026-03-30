@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Direcciones - Bit&Volt</title>
+    
+    <!-- IMPORT BOOTSTRAP 5.3.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- IMPORT BOOTSTRAP ICONS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- IMPORT MAIN CSS -->
+    <link rel="stylesheet" href="/css/index.css">
+    <!-- IMPORT ADDRESS CSS -->
+     <link rel="stylesheet" href="/css/address.css">
+    <!-- IMPORT TAB ICON -->
+    <link rel="icon" type="logo" href="/images/Logo/Tab.png" />
+</head>
+
+<body>
+
+    <script>
+        if (!JSON.parse(localStorage.getItem("sesionActiva"))) {
+            alert("Debes iniciar sesión.");
+            window.location.href = "/pages/login.html";
+        }
+    </script>
+
+    <div id="navbar-container"></div>
+
+    <div class="container py-5 min-vh-100">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                
+                <div class="d-flex align-items-center mb-4">
+                    <a href="/pages/profile.html" class="text-dark me-3 fs-4"><i class="bi bi-arrow-left"></i></a>
+                    <h2 class="fw-bold mb-0">Direcciones</h2>
+                </div>
+
+                <div id="addressesList"></div>
+
+                <div id="emptyState" class="text-center py-5 text-muted d-none">
+                    <i class="bi bi-geo-alt fs-1 d-block mb-2"></i>
+                    No tienes direcciones guardadas.
+                </div>
+
+                <button class="btn btn-add-address" onclick="abrirModalParaCrear()">
+                    Agregar nueva dirección
+                </button>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalAddress" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border-radius: 15px;">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold" id="modalTitle">Nueva Dirección</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addressForm">
+                        <input type="hidden" id="editIndex" value="">
+
+                        <div class="mb-3">
+                            <label class="small text-muted">Calle y número</label>
+                            <input type="text" id="inputCalle" class="form-control" placeholder="Ej: Av. Vallarta 123" required>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-6 mb-3">
+                                <label class="small text-muted">C.P.</label>
+                                <input type="text" id="inputCP" class="form-control" placeholder="00000" required>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <label class="small text-muted">Ciudad</label>
+                                <input type="text" id="inputCiudad" class="form-control" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="small text-muted">Estado</label>
+                            <select id="inputEstado" class="form-select" required>
+                                <option value="" selected disabled>Selecciona...</option>
+                                <option value="Aguascalientes">Aguascalientes</option>
+                                <option value="Baja California">Baja California</option>
+                                <option value="Ciudad de México">Ciudad de México</option>
+                                <option value="Guanajuato">Guanajuato</option>
+                                <option value="Jalisco">Jalisco</option>
+                                <option value="Estado de México">Estado de México</option>
+                                <option value="Nuevo León">Nuevo León</option>
+                                <option value="Puebla">Puebla</option>
+                                <option value="Querétaro">Querétaro</option>
+                                <option value="Yucatán">Yucatán</option>
+                                <option value="Otro">Otro</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="small text-muted">Etiqueta de dirección</label>
+                            <select id="inputNombre" class="form-select" required>
+                                <option value="Casa">Casa</option>
+                                <option value="Oficina">Oficina</option>
+                                <option value="Trabajo">Trabajo</option>
+                                <option value="Escuela">Escuela</option>
+                                <option value="Departamento">Departamento</option>
+                                <option value="Otro">Otro</option>
+                            </select>
+                        </div>
+                        
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-blue text-white rounded-pill py-2">Guardar Dirección</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer-container"></div>
+
+    <!-- IMPORT BOOTSTRA JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- IMPORT JS MAIN -->
+    <script src="/js/main.js"></script>
+    <!-- IMPORT ADDRESS JS -->
+    <script src="/js/address.js"></script>
+
+</body>
+</html>

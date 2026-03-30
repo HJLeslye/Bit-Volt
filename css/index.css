@@ -1,0 +1,414 @@
+:root {
+  --azul: #214390;
+  --azul-claro: #709bd2;
+  --rosa: #d83b65;
+  --negro: #000000;
+  --blanco: #ffffff;
+}
+
+body {
+  background: #f6f6f6;
+  margin: 0;
+  padding: 0;
+}
+
+.text-rosa {
+  color: var(--rosa) !important;
+}
+
+.text-blue {
+  color: var(--azul) !important;
+}
+
+.bg-blue {
+  background-color: var(--azul);
+}
+
+.btn-blue {
+  background-color: var(--azul);
+  color: white;
+}
+
+.btn-blue:hover, .btn-blue:focus {
+  background-color: #2557cb;
+
+}
+
+/* ----------------------------- */
+/* NAVBAR */
+/* ----------------------------- */
+.navbar-custom {
+  background-color: var(--azul) !important;
+  padding: 8px 15px;
+}
+
+.navbar-toggler {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.navbar-toggler i {
+  color: var(--blanco);
+  font-size: 35px;
+}
+
+/* ----------------------------- */
+/* BUSCADOR */
+/* ----------------------------- */
+.search-container {
+  position: relative;
+}
+
+.search-input {
+  padding-left: 40px;
+  border-radius: 25px;
+  border: 2px solid transparent;
+  transition: 0.3s;
+}
+
+.search-input:focus,
+.search-input:hover {
+  border: 2px solid var(--azul);
+  box-shadow: 0 0 8px #0000001f;
+}
+
+.search-icon {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: #555;
+}
+
+.autocomplete-list {
+  border-top: none !important;
+}
+
+/* -------  AUTOCOMPLETADO -------- */
+.autocomplete-list {
+  position: absolute;
+  top: 90%;
+  left: 0;
+  right: 0;
+  background: white;
+  border-radius: 20px;
+  max-height: 250px;
+  overflow-y: auto;
+  z-index: 9999;
+  display: none;
+}
+
+.autocomplete-item {
+  padding: 10px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.autocomplete-item:hover {
+  background: #f2f2f2;
+}
+
+/* ----------------------------- */
+/* MENÚ LATERAL AZUL */
+/* ----------------------------- */
+.offcanvas {
+  background: var(--azul) !important;
+  color: var(--blanco);
+}
+
+.menu-item {
+  display: block;
+  padding: 12px 10px;
+  font-size: 17px;
+  color: var(--blanco);
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.menu-item:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.menu-item i.bi-chevron-down {
+  color: var(--blanco);
+  transition: transform 0.3s;
+}
+
+.menu-item.active i.bi-chevron-down {
+  transform: rotate(180deg);
+}
+
+/* ----------------------------- */
+/* SUBMENÚ */
+/* ----------------------------- */
+.submenu {
+  display: none;
+  background: rgba(255, 255, 255, 0.1);
+  padding-left: 18px;
+  border-left: 3px solid var(--azul-claro);
+  margin-top: 5px;
+}
+
+.submenu-item {
+  display: block;
+  padding: 10px 8px;
+  color: var(--blanco);
+  text-decoration: none;
+  font-size: 16px;
+  position: relative;
+  transition: 0.2s;
+}
+
+.submenu-item:hover {
+  background: rgba(255, 255, 255, 0.2);
+  font-weight: bold;
+  transform: translateX(4px);
+}
+
+/* DESCUENTOS */
+.submenu-item.audio::after {
+  content: "50% de descuento";
+  font-style: italic;
+  font-size: 14px;
+  color: #709bd2;
+  font-weight: bold;
+  margin-left: 8px;
+}
+
+.submenu-item.cases::after {
+  content: "20% de descuento";
+  font-style: italic;
+  font-size: 14px;
+  color: #709bd2;
+  font-weight: bold;
+  margin-left: 8px;
+}
+
+.btn-close.rosa {
+  filter: invert(31%) sepia(52%) saturate(3250%) hue-rotate(320deg)
+    brightness(92%) contrast(98%);
+  opacity: 1;
+}
+
+/* ----------------------------- */
+/* CARRUSEL */
+/* ----------------------------- */
+#heroCarousel img {
+  height: 380px;
+  object-fit: cover;
+}
+
+.carousel-indicators button {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--azul-claro);
+  opacity: 0.4;
+}
+
+.carousel-indicators .active {
+  width: 26px;
+  border-radius: 10px;
+  background-color: var(--rosa);
+  opacity: 1;
+}
+
+.custom-control i {
+  font-size: 40px;
+  color: var(--blanco);
+  text-shadow: 0 0 10px #0008;
+}
+
+/* ----------------------------- */
+/* PRODUCTOS */
+/* ----------------------------- */
+
+/* Contenedor del carrusel */
+.carousel-item .d-flex {
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+/* Tarjeta tamaño uniforme */
+.product-card {
+  width: 150px;
+  height: 250px;
+  background: #fff;
+  padding: 10px;
+  text-align: center;
+  border-radius: 12px;
+  transition: 0.5s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.product-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px #0000002a;
+}
+
+/* Imagen uniforme sin deformarse */
+.product-card img,
+.product-img {
+  width: 100%;
+  height: 120px !important;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+/* Título */
+.product-card p {
+  font-size: 14px;
+  height: 40px;
+  overflow: hidden;
+  margin: 5px 0 0;
+}
+
+/* Precio */
+.product-card span {
+  font-size: 16px;
+  display: inline-block;
+  margin-top: 5px;
+}
+
+/* ----------------------------- */
+/* CATEGORÍAS */
+/* ----------------------------- */
+.category-card img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+footer {
+  background: var(--azul);
+}
+
+/* Animación para enlaces de texto (Ayuda y Contacto) */
+.footer-link {
+  transition: all 0.3s ease;
+  display: inline-block; /* Necesario para que se mueva */
+}
+
+.footer-link:hover {
+  transform: translateX(8px); /* Se mueve a la derecha */
+  font-weight: 500;
+}
+
+/* Animación para Redes Sociales */
+.social-icon {
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    color 0.3s ease;
+}
+
+.social-icon:hover {
+  transform: scale(1.25) translateY(-5px); /* Crece y sube un poco */
+}
+
+.btn-outline-blue {
+  --bs-btn-color: #214390;
+  --bs-btn-border-color: #214390;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #214390;
+  --bs-btn-hover-border-color: #214390;
+  --bs-btn-focus-shadow-rgb: 33, 37, 41;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #214390;
+  --bs-btn-active-border-color: #214390;
+  --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+  --bs-btn-disabled-color: #214390;
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: #214390;
+  --bs-gradient: none;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    color 0.3s ease;
+}
+
+.btn-outline-blue:hover {
+  transform: scale(1.1) translateY(-5px); /* Crece y sube un poco */
+  color: white;
+}
+
+/* Estilo base de la tarjeta */
+.category-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* 1. Suaviza la animación */
+  border-radius: 10px; /* Opcional: bordes redondeados si no los tienes */
+  overflow: hidden; /* Opcional: evita que la imagen se salga si es muy grande */
+  background: white; /* Asegura fondo blanco si la imagen tiene transparencia */
+}
+
+/* Estado HOVER (cuando el mouse está encima) */
+.category-card:hover {
+  transform: scale(1.05); /* 2. Aumenta el tamaño un 5% */
+  z-index: 10; /* Asegura que la tarjeta quede por encima de las de al lado */
+  cursor: pointer; /* Cambia el cursor a una manita */
+}
+
+/* 1. Entrada suave del Navbar al cargar la página */
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.navbar-custom {
+  animation: slideDown 0.8s ease-out; /* Ejecuta la animación de entrada */
+  transition: background-color 0.3s ease; /* Suaviza el cambio de color si lo hubiera */
+}
+
+/* 2. Animación del LOGO al pasar el mouse */
+.navbar-brand img {
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Efecto rebote */
+}
+
+.navbar-brand:hover img {
+  transform: scale(1.15) rotate(-3deg); /* Crece y se inclina un poco */
+}
+
+/* 3. Animación de los ICONOS (Usuario y Carrito) */
+.bi-person,
+.bi-cart,
+.bi-list {
+  display: inline-block; /* Necesario para que transform funcione */
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+/* Al pasar el mouse sobre los contenedores de los iconos */
+.navbar a:hover .bi-person,
+.navbar a:hover .bi-cart {
+  transform: translateY(-3px) scale(1.2); /* Se elevan y crecen */
+  color: var(--azul-claro); /* Cambian a color cyan (opcional) */
+  text-shadow: 0 0 8px var(--azul-claro); /* Brillo suave */
+}
+
+/* 4. Botón Hamburguesa (Móvil) */
+.navbar .btn:hover .bi-list {
+  transform: rotate(90deg); /* Gira al pasar el mouse */
+}
+
+/* 5. Barra de Búsqueda "Elástica" */
+.search-input {
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  width: 100%; /* Estado normal */
+}
+
+.search-input:focus {
+  transform: scale(1.02); /* Crece ligeramente al escribir */
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.4); /* Resplandor blanco */
+}
+
+/* Hacer transparentes las tarjetas de categorías */
+.category-card {
+  background-color: transparent !important; /* Quita el fondo blanco */
+  border: none !important; /* Quita el borde gris si lo tiene */
+  box-shadow: none !important; /* Quita la sombra si la tiene */
+}

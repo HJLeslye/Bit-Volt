@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bit&Volt - Preguntas Frecuentes</title>
+    <!-- IMPORT BOOTSTRAP -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- IMPORT BOOTSTRAP ICON -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- IMPORT MAIN CSS -->
+    <link rel="stylesheet" href="/css/index.css">
+    <!-- IMPORT FAQ CSS -->
+    <link rel="stylesheet" href="/css/faq.css">
+    <!-- ICON TAB -->
+    <link rel="icon" type="logo" href="/images/Logo/Tab.png" />
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <div id="navbar-container"></div>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- TOP HERO -->
+        <section class="help-hero text-center mb-5">
+            <div class="container">
+                <h2 class="fw-bold mb-4">¿En qué podemos ayudarte?</h2>
+                <!-- BAR MENU -->
+                <div class="row justify-content-center">
+                    <div class="col-md-8 col-lg-6">
+                        <div class="input-group input-group-lg shadow-sm">
+                            <span class="input-group-text bg-white border-end-0"><i
+                                    class="bi bi-search text-muted"></i></span>
+                            <input type="text" class="form-control border-start-0"
+                                placeholder="Buscar en la biblioteca de ayuda (ej. devoluciones, garantía)">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTENT CARDS -->
+        <div class="container mb-5">
+            <!-- MY ORDERS -->
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="card h-100 topic-card shadow-sm text-center p-3">
+                        <div class="card-body">
+                            <i class="bi bi-box-seam fs-1 text-blue mb-3"></i>
+                            <h5 class="card-title fw-bold">Mis Pedidos</h5>
+                            <p class="card-text text-muted small">Rastrear paquetes, editar o cancelar pedidos.</p>
+                            <a href="/pages/orders.html" class="stretched-link"></a>
+                        </div>
+                    </div>
+                </div>
+                <!-- RETURNS AND REFUNDS -->
+                <div class="col-md-4">
+                    <div class="card h-100 topic-card shadow-sm text-center p-3">
+                        <div class="card-body">
+                            <i class="bi bi-arrow-counterclockwise fs-1 text-blue mb-3"></i>
+                            <h5 class="card-title fw-bold">Devoluciones y Reembolsos</h5>
+                            <p class="card-text text-muted small">Devolver artículos, imprimir etiquetas y consultar
+                                reembolsos.</p>
+                            <a href="#devoluciones" class="stretched-link"></a>
+                        </div>
+                    </div>
+                </div>
+                <!-- WARRANTY AND TECH SUPPORT -->
+                <div class="col-md-4">
+                    <div class="card h-100 topic-card shadow-sm text-center p-3">
+                        <div class="card-body">
+                            <i class="bi bi-shield-check fs-1 text-blue mb-3"></i>
+                            <h5 class="card-title fw-bold">Garantía y Soporte Técnico</h5>
+                            <p class="card-text text-muted small">Solución de problemas de dispositivos y políticas de
+                                garantía.</p>
+                            <a href="#garantia" class="stretched-link"></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ -->
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <h3 class="mb-4 pb-2 border-bottom">Preguntas más frecuentes</h3>
+
+                    <div class="accordion shadow-sm" id="accordionFAQ">
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                    <strong>¿Dónde está mi pedido?</strong>
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne"
+                                data-bs-parent="#accordionFAQ">
+                                <div class="accordion-body">
+                                    Puedes rastrear tu pedido en tiempo real visitando la página de <strong>Rastreo de
+                                        Pedidos</strong> e ingresando tu número de orden. También te enviamos un correo
+                                    electrónico con el enlace de seguimiento en cuanto tu paquete es despachado.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                    <strong>¿Cuánto tardan los envíos?</strong>
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo"
+                                data-bs-parent="#accordionFAQ">
+                                <div class="accordion-body">
+                                    Nuestros tiempos de entrega estándar son de <strong>3 a 5 días hábiles</strong>.
+                                    Para envíos exprés, el tiempo es de 1 a 2 días hábiles. Ten en cuenta que los
+                                    tiempos pueden variar dependiendo de tu ubicación y la disponibilidad del producto.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item" id="devoluciones">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    <strong>¿Cuál es la política de devoluciones?</strong>
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree"
+                                data-bs-parent="#accordionFAQ">
+                                <div class="accordion-body">
+                                    En Bit&Volt, aceptamos devoluciones dentro de los <strong>30 días posteriores a la
+                                        recepción</strong> de tu artículo. El producto debe estar en su empaque original
+                                    y en perfectas condiciones. Para iniciar una devolución, ve a "Mis Pedidos" o
+                                    contacta a soporte.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item" id="garantia">
+                            <h2 class="accordion-header" id="headingFour">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                    <strong>¿Mis productos tienen garantía?</strong>
+                                </button>
+                            </h2>
+                            <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour"
+                                data-bs-parent="#accordionFAQ">
+                                <div class="accordion-body">
+                                    Sí, todos los dispositivos electrónicos vendidos por Bit&Volt cuentan con una
+                                    <strong>garantía limitada de 1 año</strong> contra defectos de fábrica. Esta
+                                    garantía no cubre daños accidentales o por agua. Conserva tu recibo digital como
+                                    comprobante.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFive">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                                    <strong>¿Qué métodos de pago aceptan?</strong>
+                                </button>
+                            </h2>
+                            <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive"
+                                data-bs-parent="#accordionFAQ">
+                                <div class="accordion-body">
+                                    Aceptamos todas las tarjetas de crédito y débito principales (Visa, Mastercard,
+                                    Amex), así como pagos a través de PayPal y transferencias bancarias directas. Todas
+                                    las transacciones están encriptadas para tu seguridad.
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONTACT BUTTON -->
+            <div class="row mt-5 text-center">
+                <div class="col-12">
+                    <p class="text-muted">¿No encuentras lo que buscas?</p>
+                    <a href="/pages/contact.html" class="btn btn-outline-blue px-4">Contáctanos</a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <div id="footer-container"></div>
+
+    <!-- IMPORT BOOTSTRAP JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- MAIN JS -->
+    <script src="/js/main.js"></script>
+</body>
+
+</html>

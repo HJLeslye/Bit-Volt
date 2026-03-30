@@ -1,0 +1,24 @@
+/* Estilos inline para la sección de FAQ específicamente */
+.help-hero {
+  background-color: #f8f9fa;
+  /* Color gris muy suave de fondo */
+  padding: 40px 0;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.topic-card {
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+  border: 1px solid #dee2e6;
+}
+
+.topic-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+  border-color: #214390;
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: #214390;
+  color: #ffffff;
+}

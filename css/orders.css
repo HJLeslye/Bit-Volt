@@ -1,0 +1,108 @@
+ body {
+     background-color: #fff;
+ }
+
+ /* --- ESTILOS DE LA TARJETA DE PEDIDO --- */
+ .order-card {
+     border: 1px solid #e0e0e0;
+     border-radius: 15px;
+     padding: 20px;
+     margin-bottom: 25px;
+     background-color: #fff;
+     transition: all 0.3s ease;
+ }
+
+ .order-card:hover {
+     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+     border-color: #0b1120;
+ }
+
+ /* Cabecera del pedido (Fecha, ID, Total) */
+ .order-header {
+     border-bottom: 1px solid #f0f0f0;
+     padding-bottom: 15px;
+     margin-bottom: 15px;
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     flex-wrap: wrap;
+     gap: 10px;
+ }
+
+ .order-id {
+     font-weight: 700;
+     color: #0b1120;
+ }
+
+ .order-date {
+     color: #666;
+     font-size: 0.9rem;
+ }
+
+ /* Estado del pedido (Badge) */
+ .status-badge {
+     padding: 5px 12px;
+     border-radius: 50px;
+     font-size: 0.85rem;
+     font-weight: 600;
+     display: inline-flex;
+     align-items: center;
+     gap: 5px;
+ }
+
+ .status-delivered {
+     background-color: #d1e7dd;
+     color: #0f5132;
+ }
+
+ .status-shipping {
+     background-color: #cff4fc;
+     color: #055160;
+ }
+
+ .status-processing {
+     background-color: #fff3cd;
+     color: #664d03;
+ }
+
+ /* Lista de productos (Miniaturas) */
+ .product-list {
+     display: flex;
+     gap: 15px;
+     overflow-x: auto;
+     padding-bottom: 5px;
+ }
+
+ .product-thumb {
+     width: 70px;
+     height: 70px;
+     object-fit: contain;
+     border: 1px solid #eee;
+     border-radius: 10px;
+     padding: 5px;
+     background: #fff;
+ }
+
+ /* Footer de la tarjeta */
+ .order-footer {
+     margin-top: 15px;
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+ }
+
+ .btn-details {
+     text-decoration: none;
+     color: #1a3b8c;
+     font-weight: 600;
+     font-size: 0.95rem;
+ }
+
+ .btn-details:hover {
+     text-decoration: underline;
+ }
+
+ .order-total {
+     font-size: 1.1rem;
+     font-weight: bold;
+ }

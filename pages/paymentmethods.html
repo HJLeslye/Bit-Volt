@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Métodos de Pago - Bit&Volt</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/index.css">
+    <link rel="stylesheet" href="/css/paymentmethods.css">
+    <link rel="icon" type="logo" href="/images/Logo/Tab.png" />
+</head>
+
+<body>
+
+    <script>
+        if (!JSON.parse(localStorage.getItem("sesionActiva"))) {
+            alert("Debes iniciar sesión.");
+            window.location.href = "/pages/login.html";
+        }
+    </script>
+
+    <div id="navbar-container"></div>
+
+    <div class="container py-5 min-vh-100">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                
+                <div class="d-flex align-items-center mb-4">
+                    <a href="/pages/profile.html" class="text-dark me-3 fs-4"><i class="bi bi-arrow-left"></i></a>
+                    <h2 class="fw-bold mb-0">Métodos de Pago</h2>
+                </div>
+
+                <div id="paymentList"></div>
+
+                <div id="emptyState" class="text-center py-5 text-muted d-none">
+                    <i class="bi bi-credit-card fs-1 d-block mb-2"></i>
+                    No tienes métodos de pago guardados.
+                </div>
+
+                <button class="btn btn-add-payment" onclick="abrirModalPago()">
+                    Agregar método de pago
+                </button>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalPayment" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border-radius: 15px;">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold">Nueva Tarjeta</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="paymentForm">
+                        
+                        <div class="mb-3">
+                            <label class="small text-muted">Nombre en la tarjeta</label>
+                            <input type="text" id="inputNombre" class="form-control" placeholder="Como aparece en el plástico" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="small text-muted">Número de tarjeta</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-white border-end-0"><i class="bi bi-credit-card-2-front"></i></span>
+                                <input type="text" id="inputNumero" class="form-control border-start-0" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-6 mb-3">
+                                <label class="small text-muted">Vencimiento (MM/AA)</label>
+                                <input type="text" id="inputVencimiento" class="form-control" placeholder="MM/AA" maxlength="5" required>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <label class="small text-muted">CVV</label>
+                                <input type="password" id="inputCVV" class="form-control" placeholder="123" maxlength="4" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="small text-muted">Banco / Emisor</label>
+                            <select id="inputBanco" class="form-select" required>
+                                <option value="BBVA">BBVA</option>
+                                <option value="Santander">Santander</option>
+                                <option value="Banamex">Banamex</option>
+                                <option value="HSBC">HSBC</option>
+                                <option value="Nubank">Nu</option>
+                                <option value="Otro">Otro</option>
+                            </select>
+                        </div>
+                        
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-primary rounded-pill py-2">Guardar Tarjeta</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/main.js"></script>
+
+    <script>
+        let modalBootstrap;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const modalEl = document.getElementById('modalPayment');
+            modalBootstrap = new bootstrap.Modal(modalEl);
+            cargarMetodosPago();
+            
+            // Formateadores de texto
+            document.getElementById('inputNumero').addEventListener('input', function (e) {
+                e.target.value = e.target.value.replace(/\D/g, '').replace(/(.{4})/g, '$1 ').trim();
+            });
+            document.getElementById('inputVencimiento').addEventListener('input', function (e) {
+                let input = e.target.value.replace(/\D/g, '');
+                if (input.length > 2) {
+                    input = input.substring(0, 2) + '/' + input.substring(2, 4);
+                }
+                e.target.value = input;
+            });
+        });
+
+        // 1. CARGAR MÉTODOS DE PAGO
+        function cargarMetodosPago() {
+            const usuario = obtenerUsuarioCompleto();
+            const listaDiv = document.getElementById("paymentList");
+            const emptyState = document.getElementById("emptyState");
+
+            listaDiv.innerHTML = "";
+
+            if (usuario.metodosPago && usuario.metodosPago.length > 0) {
+                emptyState.classList.add("d-none");
+                
+                usuario.metodosPago.forEach((metodo, index) => {
+                    const ultimos4 = metodo.numero.slice(-4);
+                    const card = document.createElement("div");
+                    card.className = "payment-card animate-fade-in";
+                    
+                    // IMPORTANTE: Agregué position: relative a la tarjeta para que el botón absoluto se ubique bien dentro de ella
+                    card.style.position = "relative"; 
+
+                    card.innerHTML = `
+                        <button class="btn-delete" onclick="window.borrarMetodo(${index})" title="Eliminar" 
+                                style="position: absolute; top: 20px; right: 20px; z-index: 100; border: none; background: transparent; color: #dc3545; cursor: pointer;">
+                            <i class="bi bi-trash fs-5"></i>
+                        </button>
+                        
+                        <div class="card-icon" style="margin-right: 20px; font-size: 2.5rem;">
+                            <i class="bi bi-credit-card-2-front-fill"></i>
+                        </div>
+                        
+                        <div class="card-info">
+                            <h5 style="margin:0;">Tarjeta de débito - ${metodo.banco}</h5>
+                            <p style="margin:0;">**** **** **** ${ultimos4}</p>
+                            <p class="small mt-1 text-muted">Vencimiento: ${metodo.vencimiento} | ${metodo.nombre}</p>
+                        </div>
+                    `;
+                    listaDiv.appendChild(card);
+                });
+            } else {
+                emptyState.classList.remove("d-none");
+            }
+        }
+
+        // 2. GUARDAR NUEVA TARJETA
+        document.getElementById("paymentForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const nuevoMetodo = {
+                nombre: document.getElementById("inputNombre").value,
+                numero: document.getElementById("inputNumero").value.replace(/\s/g, ''), 
+                vencimiento: document.getElementById("inputVencimiento").value,
+                banco: document.getElementById("inputBanco").value
+            };
+
+            const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+            const sesion = JSON.parse(localStorage.getItem("sesionActiva"));
+            const uIndex = usuarios.findIndex(u => u.email === sesion.email);
+
+            if (uIndex !== -1) {
+                if (!usuarios[uIndex].metodosPago) usuarios[uIndex].metodosPago = [];
+                usuarios[uIndex].metodosPago.push(nuevoMetodo);
+                
+                localStorage.setItem("usuarios", JSON.stringify(usuarios));
+                cargarMetodosPago();
+                modalBootstrap.hide();
+                e.target.reset();
+            }
+        });
+
+        // 3. FUNCIONES GLOBALES (WINDOW)
+        window.abrirModalPago = function() {
+            document.getElementById("paymentForm").reset();
+            modalBootstrap.show();
+        };
+
+        window.borrarMetodo = function(index) {
+            console.log("Intentando borrar índice:", index); // Para depuración
+            if(confirm("¿Eliminar este método de pago?")) {
+                const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+                const sesion = JSON.parse(localStorage.getItem("sesionActiva"));
+                const uIndex = usuarios.findIndex(u => u.email === sesion.email);
+
+                if (uIndex !== -1 && usuarios[uIndex].metodosPago) {
+                    usuarios[uIndex].metodosPago.splice(index, 1);
+                    localStorage.setItem("usuarios", JSON.stringify(usuarios));
+                    cargarMetodosPago();
+                }
+            }
+        };
+
+        function obtenerUsuarioCompleto() {
+            const sesion = JSON.parse(localStorage.getItem("sesionActiva"));
+            const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+            return usuarios.find(u => u.email === sesion.email) || {};
+        }
+    </script>
+
+</body>
+</html>
